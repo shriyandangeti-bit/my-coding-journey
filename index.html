@@ -130,6 +130,23 @@
       output.textContent = messages[tool];
     }
   </script>
-
+<nav style="
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 190px;
+  height: 100vh;
+  background: #0c1424;
+  border-right: 1px solid #174c78;
+  padding: 25px 15px;
+  z-index: 10;
+">
+  <h2 style="color:#19aaff;">CYBERX</h2>
+  <hr style="border-color:#174c78;">
+  <p><a href="#" onclick="showTool('wifi')" style="color:white;">📡 Wi-Fi</a></p>
+  <p><a href="#" onclick="showTool('nfc')" style="color:white;">📶 NFC</a></p>
+  <p><a href="#" onclick="showTool('ir')" style="color:white;">📺 IR Remote</a></p>
+  <p><a href="#" onclick="showTool('security')" style="color:white;">🔐 Security</a></p>
+</nav>
 </body>
 </html>
