@@ -50,6 +50,30 @@ def nfc_tools():
             print("Invalid choice!")
 
 
+def ir_remote():
+    while True:
+        print("\n===== CYBERX IR REMOTE =====")
+        print("1. Power Button")
+        print("2. Volume Up")
+        print("3. Volume Down")
+        print("4. Mute")
+        print("5. Back")
+
+        choice = input("\nChoose: ")
+
+        if choice == "1":
+            print("Demo: Power button selected!")
+        elif choice == "2":
+            print("Demo: Volume increased!")
+        elif choice == "3":
+            print("Demo: Volume decreased!")
+        elif choice == "4":
+            print("Demo: Mute selected!")
+        elif choice == "5":
+            break
+        else:
+            print("Invalid choice!")
+            
 def main():
     while True:
         print("\n================================")
@@ -70,7 +94,7 @@ def main():
         elif choice == "2":
             nfc_tools()
         elif choice == "3":
-            print("IR Remote coming soon!")
+            ir_remote()
         elif choice == "4":
             print("Cybersecurity Tools coming soon!")
         elif choice == "5":
