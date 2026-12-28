@@ -73,6 +73,76 @@ def ir_remote():
             break
         else:
             print("Invalid choice!")
+
+def cybersecurity_tools():
+    while True:
+        print("\n===== CYBERX SECURITY =====")
+        print("1. Password Strength Checker")
+        print("2. Password Safety Tips")
+        print("3. Cybersecurity Quiz")
+        print("4. Back")
+
+        choice = input("\nChoose: ")
+
+        if choice == "1":
+            password = input("Enter a test password: ")
+
+            if len(password) >= 12:
+                print("Length check: Good!")
+            else:
+                print("Length check: Try 12 or more characters.")
+
+        elif choice == "2":
+            print("\nPASSWORD SAFETY")
+            print("- Use unique passwords.")
+            print("- Never share passwords.")
+            print("- Use two-factor authentication.")
+
+        elif choice == "3":
+            print("\nQUIZ: What does 2FA mean?")
+            print("1. Two-Factor Authentication")
+            print("2. Two Fast Accounts")
+
+            answer = input("Your answer: ")
+
+            if answer == "1":
+                print("Correct! Great job!")
+            else:
+                print("Not quite! The answer is 1.")
+
+        elif choice == "4":
+            break
+
+        else:
+            print("Invalid choice!")
+
+def settings():
+    while True:
+        print("\n===== CYBERX SETTINGS =====")
+        print("1. Device Name")
+        print("2. Version Information")
+        print("3. About CYBERX")
+        print("4. Back")
+
+        choice = input("\nChoose: ")
+
+        if choice == "1":
+            print("\nDevice Name: CYBERX")
+
+        elif choice == "2":
+            print("\nCYBERX Version 1.0")
+            print("Build: Beginner Edition")
+
+        elif choice == "3":
+            print("\nCYBERX")
+            print("Personal Cybersecurity Multitool")
+            print("Created by you!")
+
+        elif choice == "4":
+            break
+
+        else:
+            print("Invalid choice!")
             
 def main():
     while True:
@@ -96,9 +166,9 @@ def main():
         elif choice == "3":
             ir_remote()
         elif choice == "4":
-            print("Cybersecurity Tools coming soon!")
+            cybersecurity_tools()
         elif choice == "5":
-            print("Settings coming soon!")
+            settings()
         elif choice == "6":
             print("Shutting down CYBERX...")
             break
