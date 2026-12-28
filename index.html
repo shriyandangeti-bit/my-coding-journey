@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBERX</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #070b14;
+      color: #eaf4ff;
+    }
+
+    header {
+      padding: 22px;
+      background: #0c1424;
+      border-bottom: 1px solid #123d68;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #19aaff;
+      letter-spacing: 4px;
+    }
+
+    header p { color: #8ca8c5; }
+
+    main {
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+
+    .status {
+      color: #42e6a4;
+      margin-bottom: 25px;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .tool {
+      background: #101b2d;
+      border: 1px solid #174c78;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .tool h2 { color: #20aaff; }
+
+    button {
+      background: #087fc5;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 16px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #13a9ff; }
+
+    #output {
+      margin-top: 25px;
+      padding: 20px;
+      background: #0c1424;
+      border: 1px solid #174c78;
+      border-radius: 10px;
+      min-height: 70px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CYBERX</h1>
+    <p>Personal Cybersecurity Dashboard</p>
+  </header>
+
+  <main>
+    <h2>Command Center</h2>
+    <p class="status">● SYSTEM ONLINE — DEMO MODE</p>
+
+    <div class="tools">
+      <section class="tool">
+        <h2>📡 Wi-Fi Tools</h2>
+        <p>Learn about wireless network safety.</p>
+        <button onclick="showTool('wifi')">Open Tool</button>
+      </section>
+
+      <section class="tool">
+        <h2>📶 NFC Tools</h2>
+        <p>Explore NFC technology safely.</p>
+        <button onclick="showTool('nfc')">Open Tool</button>
+      </section>
+
+      <section class="tool">
+        <h2>📺 IR Remote</h2>
+        <p>Explore simulated remote controls.</p>
+        <button onclick="showTool('ir')">Open Tool</button>
+      </section>
+
+      <section class="tool">
+        <h2>🔐 Security Tools</h2>
+        <p>Learn about password safety and 2FA.</p>
+        <button onclick="showTool('security')">Open Tool</button>
+      </section>
+    </div>
+
+    <div id="output">Welcome to CYBERX. Select a tool to begin.</div>
+  </main>
+
+  <script>
+    function showTool(tool) {
+      const output = document.getElementById("output");
+
+      const messages = {
+        wifi: "WI-FI TOOLS\n\nCYBERX Demo Mode\nLearn how to secure your own Wi-Fi network.",
+        nfc: "NFC TOOLS\n\nCYBERX Demo Mode\nNFC is used for contactless communication.",
+        ir: "IR REMOTE\n\nCYBERX Demo Mode\nNo physical infrared hardware is connected.",
+        security: "SECURITY TOOLS\n\nUse unique passwords and enable two-factor authentication."
+      };
+
+      output.textContent = messages[tool];
+    }
+  </script>
+
+</body>
+</html>
