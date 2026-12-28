@@ -128,6 +128,15 @@ main {
       };
 
       output.textContent = messages[tool];
+
+if (tool === "wifi") {
+  const button = document.createElement("button");
+  button.textContent = "Run Security Check (Demo)";
+  button.onclick = checkWifiSecurity;
+  output.appendChild(document.createElement("br"));
+  output.appendChild(document.createElement("br"));
+  output.appendChild(button);
+}
     }
 function checkWifiSecurity() {
   const output = document.getElementById("output");
