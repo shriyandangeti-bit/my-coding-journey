@@ -177,6 +177,16 @@ function checkWifiSecurity() {
     "STATUS: EDUCATIONAL SIMULATION";
 }
     
+ function updateCyberxClock() {
+  const clock = document.getElementById("cyberxClock");
+
+  if (clock) {
+    clock.textContent = new Date().toLocaleTimeString();
+  }
+}
+
+updateCyberxClock();
+setInterval(updateCyberxClock, 1000); 
   </script>
 <nav style="
   position: fixed;
