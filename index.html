@@ -173,7 +173,7 @@ main {
       };
 
       output.textContent = messages[tool];
-
+logActivity(tool.toUpperCase() + " TOOL OPENED");
 if (tool === "wifi") {
   const button = document.createElement("button");
   button.textContent = "Run Security Check (Demo)";
