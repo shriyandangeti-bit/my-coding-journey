@@ -185,8 +185,10 @@ function checkWifiSecurity() {
   }
 }
 
-updateCyberxClock();
-setInterval(updateCyberxClock, 1000); 
+window.addEventListener("DOMContentLoaded", function() {
+  updateCyberxClock();
+  setInterval(updateCyberxClock, 1000);
+});
   </script>
 <nav style="
   position: fixed;
