@@ -154,6 +154,14 @@ main {
   </main>
 
   <script>
+   function logActivity(message) {
+  const monitor = document.getElementById("activityMonitor");
+
+  const entry = document.createElement("p");
+  entry.textContent = new Date().toLocaleTimeString() + " — " + message;
+
+  monitor.appendChild(entry);
+} 
     function showTool(tool) {
       const output = document.getElementById("output");
 
