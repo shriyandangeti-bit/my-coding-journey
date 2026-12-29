@@ -163,6 +163,14 @@ main {
 
   monitor.appendChild(entry);
 } 
+ function clearActivityLog() {
+  const monitor = document.getElementById("activityMonitor");
+  monitor.innerHTML = `
+    <h2 style="color:#19aaff;">ACTIVITY MONITOR</h2>
+    <button onclick="clearActivityLog()">CLEAR LOG</button>
+    <p>Activity log cleared.</p>
+  `;
+}   
     function showTool(tool) {
       const output = document.getElementById("output");
 logActivity("WI-FI SECURITY CHECK COMPLETED");
