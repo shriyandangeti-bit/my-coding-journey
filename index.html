@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CYBERX</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBERX</title>
+
+<style>
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -15,209 +17,94 @@ body {
   color: #eaf4ff;
 }
 
-    header {
-      padding: 22px;
-      background: #0c1424;
-      border-bottom: 1px solid #123d68;
-    }
+header {
+  padding: 22px;
+  background: #0c1424;
+  border-bottom: 1px solid #123d68;
+}
 
-    header h1 {
-      margin: 0;
-      color: #19aaff;
-      letter-spacing: 4px;
-    }
-
-    header p { color: #8ca8c5; }
+header h1 {
+  margin: 0;
+  color: #19aaff;
+  letter-spacing: 4px;
+}
 
 main {
   max-width: 1000px;
   margin: 35px 20px;
   padding: 20px;
 }
-    .status {
-      color: #42e6a4;
-      margin-bottom: 25px;
-    }
 
-    .tools {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
+.status { color: #42e6a4; }
 
-    .tool {
-      background: #101b2d;
-      border: 1px solid #174c78;
-      border-radius: 12px;
-      padding: 22px;
-    }
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
 
-    .tool h2 { color: #20aaff; }
-
-    button {
-      background: #087fc5;
-      color: white;
-      border: 0;
-      border-radius: 7px;
-      padding: 11px 16px;
-      cursor: pointer;
-    }
-
-    button:hover { background: #13a9ff; }
-
-    #output {
-      margin-top: 25px;
-      padding: 20px;
-      background: #0c1424;
-      border: 1px solid #174c78;
-      border-radius: 10px;
-      min-height: 70px;
-      white-space: pre-line;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>CYBERX</h1>
- <div style="
-  background: linear-gradient(135deg, #0c1424, #101f38);
-  border: 1px solid #19aaff;
-  box-shadow: 0 0 15px rgba(25,170,255,0.25);
-  border-radius: 14px;
+.tool {
+  background: #101b2d;
+  border: 1px solid #174c78;
+  border-radius: 12px;
   padding: 22px;
-  margin: 20px 0;
-">
-  <h2 style="color:#19aaff;">SYSTEM STATUS</h2>
-  <p>🟢 CYBERX: ONLINE</p>
-  <p>🔵 MODE: DEMO</p>
-  <p>⚪ HARDWARE: NOT CONNECTED</p>
-  <p>🛠️ AVAILABLE TOOLS: 4</p>
-   <div style="
-  margin-top: 20px;
-  padding-top: 15px;
-  border-top: 1px solid #174c78;
-">
-  <h3 style="color:#19aaff;">🕒 LIVE SYSTEM CLOCK</h3>
-  <p id="cyberxClock" style="
-    color: #19aaff;
-    font-size: 24px;
-    font-weight: bold;
-  ">Loading...</p>
-</div>
- </div>
-    <p>Personal Cybersecurity Dashboard</p>
-  </header>
+}
 
-  <main>
-    <h2>Command Center</h2>
-    <p class="status">● SYSTEM ONLINE — DEMO MODE</p>
+.tool h2 { color: #20aaff; }
 
-    <div class="tools">
-      <section class="tool">
-        <h2>📡 Wi-Fi Tools</h2>
-        <p>Learn about wireless network safety.</p>
-        <button onclick="showTool('wifi')">Open Tool</button>
-      </section>
+button {
+  background: #087fc5;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 16px;
+  cursor: pointer;
+  margin: 4px;
+}
 
-      <section class="tool">
-        <h2>📶 NFC Tools</h2>
-        <p>Explore NFC technology safely.</p>
-        <button onclick="showTool('nfc')">Open Tool</button>
-      </section>
+button:hover { background: #13a9ff; }
 
-      <section class="tool">
-        <h2>📺 IR Remote</h2>
-        <p>Explore simulated remote controls.</p>
-        <button onclick="showTool('ir')">Open Tool</button>
-      </section>
+input, select {
+  background: #101b2d;
+  color: white;
+  border: 1px solid #19aaff;
+  padding: 10px;
+  border-radius: 6px;
+}
 
-      <section class="tool">
-        <h2>🔐 Security Tools</h2>
-        <p>Learn about password safety and 2FA.</p>
-        <button onclick="showTool('security')">Open Tool</button>
-      </section>
-    </div>
-
-    <div id="output">Welcome to CYBERX. Select a tool to begin.</div>
-<div id="activityMonitor" style="
-  margin-top: 20px;
+#output, #activityMonitor {
+  margin-top: 25px;
   padding: 20px;
   background: #0c1424;
-  border: 1px solid #19aaff;
-  border-radius: 12px;
+  border: 1px solid #174c78;
+  border-radius: 10px;
+  min-height: 70px;
+  white-space: pre-line;
+}
+
+#activityMonitor {
   box-shadow: 0 0 12px rgba(25,170,255,0.15);
-">
-  <h2 style="color:#19aaff;">ACTIVITY MONITOR</h2>
- <button onclick="clearActivityLog()">CLEAR LOG</button>
-  <p>System activity will appear here.</p>
-</div> 
-  </main>
-
-  <script>
-   function logActivity(message) {
-  const monitor = document.getElementById("activityMonitor");
-
-  const entry = document.createElement("p");
-  entry.textContent = new Date().toLocaleTimeString() + " — " + message;
-
-  monitor.appendChild(entry);
-} 
- function clearActivityLog() {
-  const monitor = document.getElementById("activityMonitor");
-  monitor.innerHTML = `
-    <h2 style="color:#19aaff;">ACTIVITY MONITOR</h2>
-    <button onclick="clearActivityLog()">CLEAR LOG</button>
-    <p>Activity log cleared.</p>
-  `;
-}   
-    function showTool(tool) {
-      const output = document.getElementById("output");
-logActivity("WI-FI SECURITY CHECK COMPLETED");
-      const messages = {
-        wifi: "WI-FI TOOLS\n\nNETWORK STATUS: DEMO\n\nSECURITY CHECKLIST:\n\n1. Use WPA2 or WPA3 security.\n2. Create a strong Wi-Fi password.\n3. Change the router's default admin password.\n4. Keep router software updated.\n5. Use a guest network for visitors.\n\nRemember: CYBERX does not scan real networks yet.",
-        nfc: "NFC TOOLS\n\nCYBERX Demo Mode\nNFC is used for contactless communication.",
-        ir: "IR REMOTE\n\nCYBERX Demo Mode\nNo physical infrared hardware is connected.",
-        security: "SECURITY TOOLS\n\nUse unique passwords and enable two-factor authentication."
-      };
-
-      output.textContent = messages[tool];
-logActivity(tool.toUpperCase() + " TOOL OPENED");
-if (tool === "wifi") {
-  const button = document.createElement("button");
-  button.textContent = "Run Security Check (Demo)";
-  button.onclick = checkWifiSecurity;
-  output.appendChild(document.createElement("br"));
-  output.appendChild(document.createElement("br"));
-  output.appendChild(button);
 }
-    }
-function checkWifiSecurity() {
-  const output = document.getElementById("output");
 
-  output.textContent =
-    "CYBERX WI-FI SECURITY CHECK\n\n" +
-    "Demo check complete!\n\n" +
-    "✓ Use WPA2 or WPA3\n" +
-    "✓ Choose a strong Wi-Fi password\n" +
-    "✓ Update your router software\n" +
-    "✓ Change default admin credentials\n\n" +
-    "STATUS: EDUCATIONAL SIMULATION";
-}
-    
- function updateCyberxClock() {
-  const clock = document.getElementById("cyberxClock");
+a { color: white; text-decoration: none; }
 
-  if (clock) {
-    clock.textContent = new Date().toLocaleTimeString();
+nav a:hover { color: #19aaff; }
+
+@media (max-width: 650px) {
+  body { padding-left: 0; padding-top: 190px; }
+  nav {
+    width: 100% !important;
+    height: auto !important;
+    bottom: auto;
   }
+  nav p { display: inline-block; margin: 5px; }
+  main { margin: 15px 5px; }
 }
+</style>
+</head>
 
-window.addEventListener("DOMContentLoaded", function() {
-  updateCyberxClock();
-  setInterval(updateCyberxClock, 1000);
-});
-  </script>
+<body>
+
 <nav style="
   position: fixed;
   left: 0;
@@ -231,11 +118,282 @@ window.addEventListener("DOMContentLoaded", function() {
 ">
   <h2 style="color:#19aaff;">CYBERX</h2>
   <hr style="border-color:#174c78;">
-  <p><a href="#" onclick="location.reload()" style="color:white;">🏠 Dashboard</a></p>
-  <p><a href="#" onclick="showTool('wifi')" style="color:white;">📡 Wi-Fi</a></p>
-  <p><a href="#" onclick="showTool('nfc')" style="color:white;">📶 NFC</a></p>
-  <p><a href="#" onclick="showTool('ir')" style="color:white;">📺 IR Remote</a></p>
-  <p><a href="#" onclick="showTool('security')" style="color:white;">🔐 Security</a></p>
+  <p><a href="#" onclick="showDashboard(); return false;">🏠 Dashboard</a></p>
+  <p><a href="#" onclick="showTool('wifi'); return false;">📡 Wi-Fi</a></p>
+  <p><a href="#" onclick="showTool('nfc'); return false;">📶 NFC</a></p>
+  <p><a href="#" onclick="showTool('ir'); return false;">📺 IR Remote</a></p>
+  <p><a href="#" onclick="showTool('security'); return false;">🔐 Security</a></p>
+  <p><a href="#" onclick="showTool('password'); return false;">🔑 Password Generator</a></p>
 </nav>
+
+<header>
+  <h1>CYBERX</h1>
+
+  <div style="
+    background:linear-gradient(135deg,#0c1424,#101f38);
+    border:1px solid #19aaff;
+    box-shadow:0 0 15px rgba(25,170,255,0.25);
+    border-radius:14px;
+    padding:22px;
+    margin:20px 0;
+  ">
+    <h2 style="color:#19aaff;">SYSTEM STATUS</h2>
+    <p>🟢 CYBERX: ONLINE</p>
+    <p>🔵 MODE: DEMO</p>
+    <p>⚪ HARDWARE: NOT CONNECTED</p>
+    <p>🛠️ AVAILABLE TOOLS: 5</p>
+
+    <div style="border-top:1px solid #174c78;padding-top:15px;">
+      <h3 style="color:#19aaff;">🕒 LIVE SYSTEM CLOCK</h3>
+      <p id="cyberxClock" style="color:#19aaff;font-size:24px;font-weight:bold;">
+        Loading...
+      </p>
+    </div>
+  </div>
+
+  <p>Personal Cybersecurity Dashboard</p>
+</header>
+
+<main>
+  <h2>Command Center</h2>
+  <p class="status">● SYSTEM ONLINE — DEMO MODE</p>
+
+  <div class="tools">
+
+    <section class="tool">
+      <h2>📡 Wi-Fi Tools</h2>
+      <p>Learn about wireless network safety.</p>
+      <button onclick="showTool('wifi')">Open Tool</button>
+    </section>
+
+    <section class="tool">
+      <h2>📶 NFC Tools</h2>
+      <p>Explore NFC technology safely.</p>
+      <button onclick="showTool('nfc')">Open Tool</button>
+    </section>
+
+    <section class="tool">
+      <h2>📺 IR Remote</h2>
+      <p>Explore simulated remote controls.</p>
+      <button onclick="showTool('ir')">Open Tool</button>
+    </section>
+
+    <section class="tool">
+      <h2>🔐 Security Tools</h2>
+      <p>Learn about password safety and 2FA.</p>
+      <button onclick="showTool('security')">Open Tool</button>
+    </section>
+
+    <section class="tool">
+      <h2>🔑 Password Generator</h2>
+      <p>Generate strong random passwords.</p>
+      <button onclick="showTool('password')">Open Tool</button>
+    </section>
+
+  </div>
+
+  <div id="output">
+    Welcome to CYBERX. Select a tool to begin.
+  </div>
+
+  <div id="activityMonitor">
+    <h2 style="color:#19aaff;">ACTIVITY MONITOR</h2>
+    <button onclick="clearActivityLog()">CLEAR LOG</button>
+    <p>System activity will appear here.</p>
+  </div>
+</main>
+
+<script>
+
+function logActivity(message) {
+  const monitor = document.getElementById("activityMonitor");
+  const entry = document.createElement("p");
+
+  entry.textContent =
+    new Date().toLocaleTimeString() + " — " + message;
+
+  monitor.appendChild(entry);
+}
+
+function clearActivityLog() {
+  const monitor = document.getElementById("activityMonitor");
+
+  monitor.innerHTML = `
+    <h2 style="color:#19aaff;">ACTIVITY MONITOR</h2>
+    <button onclick="clearActivityLog()">CLEAR LOG</button>
+    <p>Activity log cleared.</p>
+  `;
+}
+
+function showDashboard() {
+  document.getElementById("output").textContent =
+    "Welcome to CYBERX. Select a tool to begin.";
+
+  logActivity("DASHBOARD OPENED");
+}
+
+function showTool(tool) {
+  const output = document.getElementById("output");
+
+  const messages = {
+    wifi:
+      "WI-FI TOOLS\n\nNETWORK STATUS: DEMO\n\n" +
+      "1. Use WPA2 or WPA3 security.\n" +
+      "2. Create a strong Wi-Fi password.\n" +
+      "3. Change your router's default admin password.\n" +
+      "4. Keep router software updated.\n" +
+      "5. Use a guest network.\n\n" +
+      "CYBERX does not scan real networks yet.",
+
+    nfc:
+      "NFC TOOLS\n\nCYBERX DEMO MODE\n\n" +
+      "NFC is used for contactless communication.\n" +
+      "No physical NFC hardware is connected.",
+
+    ir:
+      "IR REMOTE\n\nCYBERX DEMO MODE\n\n" +
+      "Infrared technology is used by many remote controls.\n" +
+      "No physical infrared hardware is connected.",
+
+    security:
+      "SECURITY TOOLS\n\n" +
+      "Use unique passwords.\n" +
+      "Enable two-factor authentication.\n" +
+      "Never share your passwords."
+  };
+
+  logActivity(tool.toUpperCase() + " TOOL OPENED");
+
+  if (tool === "password") {
+    output.innerHTML = `
+      <h2 style="color:#19aaff;">🔑 PASSWORD GENERATOR</h2>
+
+      <p>Password length:</p>
+
+      <input type="number" id="passwordLength"
+        value="16" min="8" max="64">
+
+      <p>
+        <input type="checkbox" id="includeNumbers" checked>
+        Include numbers
+      </p>
+
+      <p>
+        <input type="checkbox" id="includeSymbols" checked>
+        Include symbols
+      </p>
+
+      <button onclick="generatePassword()">GENERATE PASSWORD</button>
+
+      <p id="passwordResult" style="overflow-wrap:anywhere;">
+        Your password will appear here.
+      </p>
+
+      <button onclick="copyPassword()">COPY PASSWORD</button>
+
+      <p id="passwordStrength"></p>
+      <p style="color:#8ca8c5;">
+        Generated locally in your browser. CYBERX does not save it.
+      </p>
+    `;
+    return;
+  }
+
+  output.textContent = messages[tool] || "Tool not found.";
+
+  if (tool === "wifi") {
+    const button = document.createElement("button");
+
+    button.textContent = "Run Security Check (Demo)";
+    button.onclick = checkWifiSecurity;
+
+    output.appendChild(document.createElement("br"));
+    output.appendChild(document.createElement("br"));
+    output.appendChild(button);
+  }
+}
+
+function checkWifiSecurity() {
+  const output = document.getElementById("output");
+
+  logActivity("WI-FI SECURITY CHECK COMPLETED");
+
+  output.textContent =
+    "CYBERX WI-FI SECURITY CHECK\n\n" +
+    "Demo check complete!\n\n" +
+    "✓ Use WPA2 or WPA3\n" +
+    "✓ Choose a strong Wi-Fi password\n" +
+    "✓ Update your router software\n" +
+    "✓ Change default admin credentials\n\n" +
+    "STATUS: EDUCATIONAL SIMULATION";
+}
+
+function generatePassword() {
+  const length = Number(document.getElementById("passwordLength").value);
+
+  if (!Number.isInteger(length) || length < 8 || length > 64) {
+    alert("Choose a password length between 8 and 64.");
+    return;
+  }
+
+  let characters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  if (document.getElementById("includeNumbers").checked) {
+    characters += "0123456789";
+  }
+
+  if (document.getElementById("includeSymbols").checked) {
+    characters += "!@#$%^&*()-_=+?";
+  }
+
+  const randomValues = new Uint32Array(length);
+  crypto.getRandomValues(randomValues);
+
+  let password = "";
+
+  for (let i = 0; i < length; i++) {
+    password += characters[randomValues[i] % characters.length];
+  }
+
+  document.getElementById("passwordResult").textContent = password;
+  document.getElementById("passwordStrength").textContent =
+    "Generated password — keep it private!";
+
+  logActivity("PASSWORD GENERATED");
+}
+
+async function copyPassword() {
+  const password = document.getElementById("passwordResult").textContent;
+
+  if (!password || password === "Your password will appear here.") {
+    alert("Generate a password first.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(password);
+    alert("Password copied!");
+    logActivity("PASSWORD COPIED");
+  } catch (error) {
+    alert("Copy was unavailable. Please select and copy the password manually.");
+  }
+}
+
+function updateCyberxClock() {
+  const clock = document.getElementById("cyberxClock");
+
+  if (clock) {
+    clock.textContent = new Date().toLocaleTimeString();
+  }
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+  updateCyberxClock();
+  setInterval(updateCyberxClock, 1000);
+});
+
+</script>
+
 </body>
 </html>
+
