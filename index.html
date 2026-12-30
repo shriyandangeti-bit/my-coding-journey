@@ -356,7 +356,45 @@ function checkWifiSecurity() {
     "STATUS: EDUCATIONAL SIMULATION";
 }
 
-function generatePassword() {
+function checkPasswordStrength() {
+  const password = document.getElementById("samplePassword").value;
+
+  let score = 0;
+  let tips = [];
+
+  if (password.length >= 8) score++;
+  else tips.push("Use at least 8 characters.");
+
+  if (password.length >= 12) score++;
+
+  if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
+  else tips.push("Mix uppercase and lowercase letters.");
+
+  if (/[0-9]/.test(password)) score++;
+  else tips.push("Consider including numbers.");
+
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+  else tips.push("Consider including symbols.");
+
+  let result = "WEAK";
+
+  if (score >= 3) result = "MEDIUM";
+  if (score >= 5) result = "STRONG";
+
+  if (password.length === 0) {
+    result = "ENTER A SAMPLE PASSWORD";
+    tips = ["Type something first."];
+  }
+
+  document.getElementById("strengthResult").textContent =
+    "STRENGTH: " + result;
+
+  document.getElementById("strengthTips").textContent =
+    tips.join(" ");
+
+  logActivity("PASSWORD STRENGTH CHECK COMPLETED");
+}
+  function generatePassword() {
   const length = Number(document.getElementById("passwordLength").value);
 
   if (!Number.isInteger(length) || length < 8 || length > 64) {
