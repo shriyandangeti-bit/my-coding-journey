@@ -308,7 +308,25 @@ function showTool(tool) {
     `;
     return;
   }
+  if (tool === "strength") {
+    output.innerHTML = `
+      <h2 style="color:#19aaff;">🛡️ PASSWORD STRENGTH CHECKER</h2>
 
+      <p>Enter a SAMPLE password (never use your real password).</p>
+
+      <input type="text" id="samplePassword"
+        placeholder="Enter sample password">
+
+      <button onclick="checkPasswordStrength()">
+        CHECK STRENGTH
+      </button>
+
+      <h3 id="strengthResult">Waiting for password...</h3>
+      <p id="strengthTips"></p>
+    `;
+    return;
+  }
+  
   output.textContent = messages[tool] || "Tool not found.";
 
   if (tool === "wifi") {
