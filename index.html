@@ -70,6 +70,7 @@ input, select {
   border: 1px solid #19aaff;
   padding: 10px;
   border-radius: 6px;
+  max-width: 100%;
 }
 
 #output, #activityMonitor {
@@ -87,7 +88,6 @@ input, select {
 }
 
 a { color: white; text-decoration: none; }
-
 nav a:hover { color: #19aaff; }
 
 @media (max-width: 650px) {
@@ -124,7 +124,7 @@ nav a:hover { color: #19aaff; }
   <p><a href="#" onclick="showTool('ir'); return false;">📺 IR Remote</a></p>
   <p><a href="#" onclick="showTool('security'); return false;">🔐 Security</a></p>
   <p><a href="#" onclick="showTool('password'); return false;">🔑 Password Generator</a></p>
-<p><a href="#" onclick="showTool('strength'); return false;">🛡️ Password Strength Checker</a></p>
+  <p><a href="#" onclick="showTool('strength'); return false;">🛡️ Password Strength Checker</a></p>
 </nav>
 
 <header>
@@ -142,7 +142,7 @@ nav a:hover { color: #19aaff; }
     <p>🟢 CYBERX: ONLINE</p>
     <p>🔵 MODE: DEMO</p>
     <p>⚪ HARDWARE: NOT CONNECTED</p>
-    <p>🛠️ AVAILABLE TOOLS: 5</p>
+    <p>🛠️ AVAILABLE TOOLS: 6</p>
 
     <div style="border-top:1px solid #174c78;padding-top:15px;">
       <h3 style="color:#19aaff;">🕒 LIVE SYSTEM CLOCK</h3>
@@ -190,11 +190,12 @@ nav a:hover { color: #19aaff; }
       <p>Generate strong random passwords.</p>
       <button onclick="showTool('password')">Open Tool</button>
     </section>
+
     <section class="tool">
-  <h2>🛡️ Password Strength Checker</h2>
-  <p>Check how strong a sample password is.</p>
-  <button onclick="showTool('strength')">Open Tool</button>
-</section>
+      <h2>🛡️ Password Strength Checker</h2>
+      <p>Check how strong a sample password is.</p>
+      <button onclick="showTool('strength')">Open Tool</button>
+    </section>
 
   </div>
 
@@ -265,11 +266,11 @@ function showTool(tool) {
       "SECURITY TOOLS\n\n" +
       "Use unique passwords.\n" +
       "Enable two-factor authentication.\n" +
-      "Never share your passwords."
-     strength:
+      "Never share your passwords.",
+
+    strength:
       "PASSWORD STRENGTH CHECKER\n\n" +
-      "Check a sample password to learn about password safety.\n" +
-      "Your password will be checked locally in your browser.",
+      "Check a made-up sample password locally in your browser."
   };
 
   logActivity(tool.toUpperCase() + " TOOL OPENED");
@@ -277,11 +278,8 @@ function showTool(tool) {
   if (tool === "password") {
     output.innerHTML = `
       <h2 style="color:#19aaff;">🔑 PASSWORD GENERATOR</h2>
-
       <p>Password length:</p>
-
-      <input type="number" id="passwordLength"
-        value="16" min="8" max="64">
+      <input type="number" id="passwordLength" value="16" min="8" max="64">
 
       <p>
         <input type="checkbox" id="includeNumbers" checked>
@@ -300,7 +298,6 @@ function showTool(tool) {
       </p>
 
       <button onclick="copyPassword()">COPY PASSWORD</button>
-
       <p id="passwordStrength"></p>
       <p style="color:#8ca8c5;">
         Generated locally in your browser. CYBERX does not save it.
@@ -308,30 +305,32 @@ function showTool(tool) {
     `;
     return;
   }
+
   if (tool === "strength") {
     output.innerHTML = `
       <h2 style="color:#19aaff;">🛡️ PASSWORD STRENGTH CHECKER</h2>
 
-      <p>Enter a SAMPLE password (never use your real password).</p>
+      <p>Enter a MADE-UP sample password. Never use your real password.</p>
 
       <input type="text" id="samplePassword"
         placeholder="Enter sample password">
 
-      <button onclick="checkPasswordStrength()">
-        CHECK STRENGTH
-      </button>
+      <button onclick="checkPasswordStrength()">CHECK STRENGTH</button>
 
       <h3 id="strengthResult">Waiting for password...</h3>
       <p id="strengthTips"></p>
+
+      <p style="color:#8ca8c5;">
+        This is an educational estimate, not a security guarantee.
+      </p>
     `;
     return;
   }
-  
+
   output.textContent = messages[tool] || "Tool not found.";
 
   if (tool === "wifi") {
     const button = document.createElement("button");
-
     button.textContent = "Run Security Check (Demo)";
     button.onclick = checkWifiSecurity;
 
@@ -357,7 +356,8 @@ function checkWifiSecurity() {
 }
 
 function checkPasswordStrength() {
-  const password = document.getElementById("samplePassword").value;
+  const password =
+    document.getElementById("samplePassword").value;
 
   let score = 0;
   let tips = [];
@@ -394,15 +394,18 @@ function checkPasswordStrength() {
 
   logActivity("PASSWORD STRENGTH CHECK COMPLETED");
 }
-  function generatePassword() {
-  const length = Number(document.getElementById("passwordLength").value);
+
+function generatePassword() {
+  const length =
+    Number(document.getElementById("passwordLength").value);
 
   if (!Number.isInteger(length) || length < 8 || length > 64) {
     alert("Choose a password length between 8 and 64.");
     return;
   }
 
-  let characters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let characters =
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
   if (document.getElementById("includeNumbers").checked) {
     characters += "0123456789";
@@ -429,7 +432,8 @@ function checkPasswordStrength() {
 }
 
 async function copyPassword() {
-  const password = document.getElementById("passwordResult").textContent;
+  const password =
+    document.getElementById("passwordResult").textContent;
 
   if (!password || password === "Your password will appear here.") {
     alert("Generate a password first.");
@@ -441,7 +445,7 @@ async function copyPassword() {
     alert("Password copied!");
     logActivity("PASSWORD COPIED");
   } catch (error) {
-    alert("Copy was unavailable. Please select and copy the password manually.");
+    alert("Copy unavailable. Please select and copy manually.");
   }
 }
 
