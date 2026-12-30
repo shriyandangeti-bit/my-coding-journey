@@ -4,466 +4,616 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CYBERX</title>
+<title>CYBERX | Security Center</title>
 
 <style>
+:root {
+  --bg: #080d18;
+  --panel: #101a2c;
+  --panel2: #14223a;
+  --blue: #168cff;
+  --cyan: #00d9ff;
+  --text: #edf5ff;
+  --muted: #8da3bd;
+  --border: #203652;
+  --green: #23d18b;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding-left: 210px;
+  background: var(--bg);
+  color: var(--text);
   font-family: Arial, sans-serif;
-  background: #070b14;
-  color: #eaf4ff;
 }
 
-header {
-  padding: 22px;
-  background: #0c1424;
-  border-bottom: 1px solid #123d68;
+.sidebar {
+  width: 230px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: #0b1424;
+  border-right: 1px solid var(--border);
+  padding: 24px 14px;
+  overflow-y: auto;
 }
 
-header h1 {
-  margin: 0;
-  color: #19aaff;
-  letter-spacing: 4px;
+.logo {
+  color: var(--cyan);
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  padding: 8px;
+  margin-bottom: 28px;
+}
+
+.nav-button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 6px 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.nav-button:hover,
+.nav-button.active {
+  background: #142b49;
+  color: var(--cyan);
 }
 
 main {
-  max-width: 1000px;
-  margin: 35px 20px;
+  margin-left: 230px;
+  padding: 28px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+h1 { margin: 0 0 8px; }
+
+.subtitle, .muted {
+  color: var(--muted);
+}
+
+.status-pill {
+  background: #102b29;
+  border: 1px solid #176c58;
+  color: var(--green);
+  border-radius: 20px;
+  padding: 9px 14px;
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.card, .tool-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 20px;
 }
 
-.status { color: #42e6a4; }
+.card h3 { margin-top: 0; }
 
-.tools {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
+.card p {
+  color: var(--muted);
+  line-height: 1.5;
 }
 
-.tool {
-  background: #101b2d;
-  border: 1px solid #174c78;
-  border-radius: 12px;
-  padding: 22px;
-}
-
-.tool h2 { color: #20aaff; }
+.card button { margin-top: 8px; }
 
 button {
-  background: #087fc5;
+  background: var(--blue);
   color: white;
   border: 0;
+  padding: 11px 15px;
   border-radius: 7px;
-  padding: 11px 16px;
   cursor: pointer;
-  margin: 4px;
+  font-weight: bold;
 }
 
-button:hover { background: #13a9ff; }
+button:hover { background: #0871d6; }
+
+.secondary {
+  background: #233b58;
+}
 
 input, select {
-  background: #101b2d;
+  width: 100%;
+  max-width: 500px;
+  padding: 12px;
+  margin: 8px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #091322;
   color: white;
-  border: 1px solid #19aaff;
-  padding: 10px;
-  border-radius: 6px;
-  max-width: 100%;
 }
 
-#output, #activityMonitor {
-  margin-top: 25px;
-  padding: 20px;
-  background: #0c1424;
-  border: 1px solid #174c78;
-  border-radius: 10px;
-  min-height: 70px;
-  white-space: pre-line;
+input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
 }
 
-#activityMonitor {
-  box-shadow: 0 0 12px rgba(25,170,255,0.15);
+.tool-panel {
+  margin-top: 20px;
+  min-height: 180px;
 }
 
-a { color: white; text-decoration: none; }
-nav a:hover { color: #19aaff; }
+.tool-panel h2 { margin-top: 0; }
 
-@media (max-width: 650px) {
-  body { padding-left: 0; padding-top: 190px; }
-  nav {
-    width: 100% !important;
-    height: auto !important;
-    bottom: auto;
+.result {
+  margin-top: 16px;
+  padding: 14px;
+  background: #091322;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.hidden { display: none; }
+
+.activity {
+  background: #091322;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer {
+  color: var(--muted);
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
   }
-  nav p { display: inline-block; margin: 5px; }
-  main { margin: 15px 5px; }
+
+  main {
+    margin-left: 0;
+    padding: 18px;
+  }
+
+  .logo { margin-bottom: 10px; }
 }
 </style>
 </head>
 
 <body>
 
-<nav style="
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 190px;
-  height: 100vh;
-  background: #0c1424;
-  border-right: 1px solid #174c78;
-  padding: 25px 15px;
-  z-index: 10;
-">
-  <h2 style="color:#19aaff;">CYBERX</h2>
-  <hr style="border-color:#174c78;">
-  <p><a href="#" onclick="showDashboard(); return false;">🏠 Dashboard</a></p>
-  <p><a href="#" onclick="showTool('wifi'); return false;">📡 Wi-Fi</a></p>
-  <p><a href="#" onclick="showTool('nfc'); return false;">📶 NFC</a></p>
-  <p><a href="#" onclick="showTool('ir'); return false;">📺 IR Remote</a></p>
-  <p><a href="#" onclick="showTool('security'); return false;">🔐 Security</a></p>
-  <p><a href="#" onclick="showTool('password'); return false;">🔑 Password Generator</a></p>
-  <p><a href="#" onclick="showTool('strength'); return false;">🛡️ Password Strength Checker</a></p>
-</nav>
+<aside class="sidebar">
+  <div class="logo">CYBERX</div>
+
+  <button class="nav-button active" onclick="showTool('dashboard', this)">⌂ Dashboard</button>
+  <button class="nav-button" onclick="showTool('wifi', this)">◉ Wi-Fi Security</button>
+  <button class="nav-button" onclick="showTool('nfc', this)">▣ NFC Learning</button>
+  <button class="nav-button" onclick="showTool('ir', this)">⌁ IR Simulator</button>
+  <button class="nav-button" onclick="showTool('security', this)">🔐 Security Center</button>
+  <button class="nav-button" onclick="showTool('generator', this)">🔑 Password Generator</button>
+  <button class="nav-button" onclick="showTool('strength', this)">🛡 Password Checker</button>
+</aside>
+
+<main>
 
 <header>
-  <h1>CYBERX</h1>
+  <div>
+    <h1 id="pageTitle">CYBERX Dashboard</h1>
+    <div class="subtitle">Your personal cybersecurity learning center.</div>
+  </div>
 
-  <div style="
-    background:linear-gradient(135deg,#0c1424,#101f38);
-    border:1px solid #19aaff;
-    box-shadow:0 0 15px rgba(25,170,255,0.25);
-    border-radius:14px;
-    padding:22px;
-    margin:20px 0;
-  ">
-    <h2 style="color:#19aaff;">SYSTEM STATUS</h2>
-    <p>🟢 CYBERX: ONLINE</p>
-    <p>🔵 MODE: DEMO</p>
-    <p>⚪ HARDWARE: NOT CONNECTED</p>
-    <p>🛠️ AVAILABLE TOOLS: 6</p>
+  <div class="status-pill" id="systemStatus">
+    CHECKING PYTHON...
+  </div>
+</header>
 
-    <div style="border-top:1px solid #174c78;padding-top:15px;">
-      <h3 style="color:#19aaff;">🕒 LIVE SYSTEM CLOCK</h3>
-      <p id="cyberxClock" style="color:#19aaff;font-size:24px;font-weight:bold;">
-        Loading...
-      </p>
+<section id="dashboard">
+
+  <div class="grid">
+    <div class="card">
+      <h3>⚡ System Status</h3>
+      <p id="backendInfo">Connecting to Python backend...</p>
+    </div>
+
+    <div class="card">
+      <h3>🧰 Available Tools</h3>
+      <p>6 CYBERX tools</p>
+    </div>
+
+    <div class="card">
+      <h3>🕒 Local Time</h3>
+      <p id="clock">Loading...</p>
     </div>
   </div>
 
-  <p>Personal Cybersecurity Dashboard</p>
-</header>
+  <h2>Security Tools</h2>
 
-<main>
-  <h2>Command Center</h2>
-  <p class="status">● SYSTEM ONLINE — DEMO MODE</p>
-
-  <div class="tools">
-
-    <section class="tool">
-      <h2>📡 Wi-Fi Tools</h2>
-      <p>Learn about wireless network safety.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>◉ Wi-Fi Security</h3>
+      <p>Learn how to protect your wireless network.</p>
       <button onclick="showTool('wifi')">Open Tool</button>
-    </section>
+    </div>
 
-    <section class="tool">
-      <h2>📶 NFC Tools</h2>
-      <p>Explore NFC technology safely.</p>
+    <div class="card">
+      <h3>▣ NFC Learning</h3>
+      <p>Learn how NFC technology works.</p>
       <button onclick="showTool('nfc')">Open Tool</button>
-    </section>
+    </div>
 
-    <section class="tool">
-      <h2>📺 IR Remote</h2>
-      <p>Explore simulated remote controls.</p>
+    <div class="card">
+      <h3>⌁ IR Simulator</h3>
+      <p>Explore infrared remote technology.</p>
       <button onclick="showTool('ir')">Open Tool</button>
-    </section>
+    </div>
 
-    <section class="tool">
-      <h2>🔐 Security Tools</h2>
-      <p>Learn about password safety and 2FA.</p>
+    <div class="card">
+      <h3>🔐 Security Center</h3>
+      <p>Explore basic security practices.</p>
       <button onclick="showTool('security')">Open Tool</button>
-    </section>
+    </div>
 
-    <section class="tool">
-      <h2>🔑 Password Generator</h2>
-      <p>Generate strong random passwords.</p>
-      <button onclick="showTool('password')">Open Tool</button>
-    </section>
+    <div class="card">
+      <h3>🔑 Password Generator</h3>
+      <p>Create a random secure password.</p>
+      <button onclick="showTool('generator')">Open Tool</button>
+    </div>
 
-    <section class="tool">
-      <h2>🛡️ Password Strength Checker</h2>
-      <p>Check how strong a sample password is.</p>
+    <div class="card">
+      <h3>🛡 Password Checker</h3>
+      <p>Check a password's estimated strength.</p>
       <button onclick="showTool('strength')">Open Tool</button>
-    </section>
-
+    </div>
   </div>
 
-  <div id="output">
-    Welcome to CYBERX. Select a tool to begin.
+  <div class="tool-panel">
+    <h2>Activity Monitor</h2>
+    <div id="activityLog">
+      <div class="activity">CYBERX dashboard initialized.</div>
+    </div>
+    <button class="secondary" onclick="clearActivityLog()">Clear Activity</button>
   </div>
 
-  <div id="activityMonitor">
-    <h2 style="color:#19aaff;">ACTIVITY MONITOR</h2>
-    <button onclick="clearActivityLog()">CLEAR LOG</button>
-    <p>System activity will appear here.</p>
-  </div>
+</section>
+
+<section id="toolArea" class="hidden">
+
+  <div id="toolContent" class="tool-panel"></div>
+
+  <button class="secondary" onclick="showTool('dashboard')">← Back to Dashboard</button>
+
+</section>
+
+<footer>
+  CYBERX • Educational Cybersecurity Platform
+</footer>
+
 </main>
 
 <script>
+const PYTHON_API = "https://sdr911639.pythonanywhere.com";
 
 function logActivity(message) {
-  const monitor = document.getElementById("activityMonitor");
-  const entry = document.createElement("p");
+  const log = document.getElementById("activityLog");
+  if (!log) return;
 
-  entry.textContent =
-    new Date().toLocaleTimeString() + " — " + message;
+  const entry = document.createElement("div");
+  entry.className = "activity";
+  entry.textContent = new Date().toLocaleTimeString() + " — " + message;
 
-  monitor.appendChild(entry);
+  log.prepend(entry);
 }
 
 function clearActivityLog() {
-  const monitor = document.getElementById("activityMonitor");
-
-  monitor.innerHTML = `
-    <h2 style="color:#19aaff;">ACTIVITY MONITOR</h2>
-    <button onclick="clearActivityLog()">CLEAR LOG</button>
-    <p>Activity log cleared.</p>
-  `;
+  document.getElementById("activityLog").innerHTML =
+    '<div class="activity">Activity cleared.</div>';
 }
 
-function showDashboard() {
-  document.getElementById("output").textContent =
-    "Welcome to CYBERX. Select a tool to begin.";
-
-  logActivity("DASHBOARD OPENED");
+function updateCyberxClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString();
 }
 
-function showTool(tool) {
-  const output = document.getElementById("output");
+setInterval(updateCyberxClock, 1000);
+updateCyberxClock();
 
-  const messages = {
-    wifi:
-      "WI-FI TOOLS\n\nNETWORK STATUS: DEMO\n\n" +
-      "1. Use WPA2 or WPA3 security.\n" +
-      "2. Create a strong Wi-Fi password.\n" +
-      "3. Change your router's default admin password.\n" +
-      "4. Keep router software updated.\n" +
-      "5. Use a guest network.\n\n" +
-      "CYBERX does not scan real networks yet.",
+async function connectPythonBackend() {
+  const statusElement = document.getElementById("systemStatus");
+  const infoElement = document.getElementById("backendInfo");
 
-    nfc:
-      "NFC TOOLS\n\nCYBERX DEMO MODE\n\n" +
-      "NFC is used for contactless communication.\n" +
-      "No physical NFC hardware is connected.",
+  try {
+    const response = await fetch(PYTHON_API + "/api/status");
 
-    ir:
-      "IR REMOTE\n\nCYBERX DEMO MODE\n\n" +
-      "Infrared technology is used by many remote controls.\n" +
-      "No physical infrared hardware is connected.",
+    if (!response.ok) {
+      throw new Error("Backend unavailable");
+    }
 
-    security:
-      "SECURITY TOOLS\n\n" +
-      "Use unique passwords.\n" +
-      "Enable two-factor authentication.\n" +
-      "Never share your passwords.",
+    const data = await response.json();
 
-    strength:
-      "PASSWORD STRENGTH CHECKER\n\n" +
-      "Check a made-up sample password locally in your browser."
+    statusElement.textContent = data.online
+      ? "PYTHON BACKEND ONLINE"
+      : "PYTHON BACKEND OFFLINE";
+
+    infoElement.textContent =
+      "Python connected • Version " + data.version +
+      " • " + data.tools + " tools registered";
+
+    logActivity("Python backend connection successful.");
+
+  } catch (error) {
+    statusElement.textContent = "BACKEND OFFLINE";
+    infoElement.textContent = "Could not connect to Python server.";
+    logActivity("Python backend connection failed.");
+  }
+}
+
+async function loadPythonTools() {
+  try {
+    const response = await fetch(PYTHON_API + "/api/tools");
+
+    if (!response.ok) {
+      throw new Error("Could not load tools");
+    }
+
+    const data = await response.json();
+
+    logActivity("Loaded " + data.tools.length + " tools from Python.");
+  } catch (error) {
+    logActivity("Could not load Python tool list.");
+  }
+}
+
+connectPythonBackend();
+loadPythonTools();
+
+function showTool(tool, button) {
+  const dashboard = document.getElementById("dashboard");
+  const toolArea = document.getElementById("toolArea");
+  const content = document.getElementById("toolContent");
+  const title = document.getElementById("pageTitle");
+
+  document.querySelectorAll(".nav-button").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  if (tool === "dashboard") {
+    dashboard.classList.remove("hidden");
+    toolArea.classList.add("hidden");
+    title.textContent = "CYBERX Dashboard";
+    return;
+  }
+
+  dashboard.classList.add("hidden");
+  toolArea.classList.remove("hidden");
+
+  const tools = {
+    wifi: {
+      title: "Wi-Fi Security",
+      html: `
+        <h2>◉ Wi-Fi Security Center</h2>
+        <p>Use this checklist to improve the safety of your own Wi-Fi network.</p>
+        <label><input type="checkbox"> My router uses WPA2 or WPA3.</label><br>
+        <label><input type="checkbox"> My router has a strong administrator password.</label><br>
+        <label><input type="checkbox"> My router firmware is up to date.</label><br>
+        <label><input type="checkbox"> I use a guest network for visitors.</label><br><br>
+        <button onclick="checkWifiSecurity()">Check My Checklist</button>
+        <div id="wifiResult" class="result">Complete the checklist to begin.</div>
+      `
+    },
+
+    nfc: {
+      title: "NFC Learning",
+      html: `
+        <h2>▣ NFC Learning Center</h2>
+        <p>NFC means Near Field Communication. It allows compatible devices to communicate over very short distances.</p>
+        <div class="result">
+          <strong>Common uses:</strong>
+          <ul>
+            <li>Contactless payments</li>
+            <li>Reading compatible NFC tags</li>
+            <li>Sharing small amounts of information</li>
+          </ul>
+          This is an educational simulator. It does not read, clone, or write physical cards.
+        </div>
+      `
+    },
+
+    ir: {
+      title: "IR Remote Simulator",
+      html: `
+        <h2>⌁ Infrared Learning Center</h2>
+        <p>Infrared (IR) technology lets some remote controls send commands using light signals.</p>
+        <button onclick="simulateIR('Power')">Simulate Power</button>
+        <button onclick="simulateIR('Volume Up')">Simulate Volume Up</button>
+        <button onclick="simulateIR('Volume Down')">Simulate Volume Down</button>
+        <div id="irResult" class="result">Choose a simulated command.</div>
+        <p class="muted">Simulation only. Your Chromebook does not transmit infrared signals through this website.</p>
+      `
+    },
+
+    security: {
+      title: "Security Center",
+      html: `
+        <h2>🔐 Security Center</h2>
+        <p>Basic ways to protect your accounts and devices.</p>
+        <div class="result">
+          <ul>
+            <li>Use unique passwords.</li>
+            <li>Turn on two-factor authentication.</li>
+            <li>Install trusted software updates.</li>
+            <li>Never share verification codes.</li>
+            <li>Avoid suspicious links and downloads.</li>
+            <li>Back up important files.</li>
+          </ul>
+        </div>
+      `
+    },
+
+    generator: {
+      title: "Password Generator",
+      html: `
+        <h2>🔑 Password Generator</h2>
+        <label for="passwordLength">Password length (8–64)</label>
+        <input id="passwordLength" type="number" min="8" max="64" value="20">
+        <label><input id="useNumbers" type="checkbox" checked> Include numbers</label><br>
+        <label><input id="useSymbols" type="checkbox" checked> Include symbols</label><br><br>
+        <button onclick="generatePassword()">Generate Password</button>
+        <div id="passwordResult" class="result">Your password will appear here.</div>
+        <button class="secondary" onclick="copyPassword()">Copy Password</button>
+      `
+    },
+
+    strength: {
+      title: "Password Strength Checker",
+      html: `
+        <h2>🛡 Password Strength Checker</h2>
+        <p>For privacy, use a made-up example rather than a real password.</p>
+        <input id="passwordInput" type="text" placeholder="Enter a test password">
+        <button onclick="checkPasswordStrength()">Check Strength</button>
+        <div id="strengthResult" class="result">Your result will appear here.</div>
+      `
+    }
   };
 
-  logActivity(tool.toUpperCase() + " TOOL OPENED");
+  const selected = tools[tool];
 
-  if (tool === "password") {
-    output.innerHTML = `
-      <h2 style="color:#19aaff;">🔑 PASSWORD GENERATOR</h2>
-      <p>Password length:</p>
-      <input type="number" id="passwordLength" value="16" min="8" max="64">
+  if (!selected) return;
 
-      <p>
-        <input type="checkbox" id="includeNumbers" checked>
-        Include numbers
-      </p>
+  title.textContent = selected.title;
+  content.innerHTML = selected.html;
 
-      <p>
-        <input type="checkbox" id="includeSymbols" checked>
-        Include symbols
-      </p>
-
-      <button onclick="generatePassword()">GENERATE PASSWORD</button>
-
-      <p id="passwordResult" style="overflow-wrap:anywhere;">
-        Your password will appear here.
-      </p>
-
-      <button onclick="copyPassword()">COPY PASSWORD</button>
-      <p id="passwordStrength"></p>
-      <p style="color:#8ca8c5;">
-        Generated locally in your browser. CYBERX does not save it.
-      </p>
-    `;
-    return;
-  }
-
-  if (tool === "strength") {
-    output.innerHTML = `
-      <h2 style="color:#19aaff;">🛡️ PASSWORD STRENGTH CHECKER</h2>
-
-      <p>Enter a MADE-UP sample password. Never use your real password.</p>
-
-      <input type="text" id="samplePassword"
-        placeholder="Enter sample password">
-
-      <button onclick="checkPasswordStrength()">CHECK STRENGTH</button>
-
-      <h3 id="strengthResult">Waiting for password...</h3>
-      <p id="strengthTips"></p>
-
-      <p style="color:#8ca8c5;">
-        This is an educational estimate, not a security guarantee.
-      </p>
-    `;
-    return;
-  }
-
-  output.textContent = messages[tool] || "Tool not found.";
-
-  if (tool === "wifi") {
-    const button = document.createElement("button");
-    button.textContent = "Run Security Check (Demo)";
-    button.onclick = checkWifiSecurity;
-
-    output.appendChild(document.createElement("br"));
-    output.appendChild(document.createElement("br"));
-    output.appendChild(button);
-  }
+  logActivity("Opened " + selected.title + ".");
 }
 
 function checkWifiSecurity() {
-  const output = document.getElementById("output");
+  const checks = document.querySelectorAll("#toolContent input[type=checkbox]");
+  let completed = 0;
 
-  logActivity("WI-FI SECURITY CHECK COMPLETED");
+  checks.forEach(check => {
+    if (check.checked) completed++;
+  });
 
-  output.textContent =
-    "CYBERX WI-FI SECURITY CHECK\n\n" +
-    "Demo check complete!\n\n" +
-    "✓ Use WPA2 or WPA3\n" +
-    "✓ Choose a strong Wi-Fi password\n" +
-    "✓ Update your router software\n" +
-    "✓ Change default admin credentials\n\n" +
-    "STATUS: EDUCATIONAL SIMULATION";
+  document.getElementById("wifiResult").textContent =
+    completed + " of " + checks.length +
+    " security recommendations checked.";
+
+  logActivity("Completed Wi-Fi security checklist.");
 }
 
-function checkPasswordStrength() {
-  const password =
-    document.getElementById("samplePassword").value;
+function simulateIR(command) {
+  document.getElementById("irResult").textContent =
+    "Simulation successful: " + command + " command selected. No physical signal was sent.";
 
-  let score = 0;
-  let tips = [];
-
-  if (password.length >= 8) score++;
-  else tips.push("Use at least 8 characters.");
-
-  if (password.length >= 12) score++;
-
-  if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
-  else tips.push("Mix uppercase and lowercase letters.");
-
-  if (/[0-9]/.test(password)) score++;
-  else tips.push("Consider including numbers.");
-
-  if (/[^A-Za-z0-9]/.test(password)) score++;
-  else tips.push("Consider including symbols.");
-
-  let result = "WEAK";
-
-  if (score >= 3) result = "MEDIUM";
-  if (score >= 5) result = "STRONG";
-
-  if (password.length === 0) {
-    result = "ENTER A SAMPLE PASSWORD";
-    tips = ["Type something first."];
-  }
-
-  document.getElementById("strengthResult").textContent =
-    "STRENGTH: " + result;
-
-  document.getElementById("strengthTips").textContent =
-    tips.join(" ");
-
-  logActivity("PASSWORD STRENGTH CHECK COMPLETED");
+  logActivity("IR simulation: " + command);
 }
+
+let generatedPassword = "";
 
 function generatePassword() {
-  const length =
-    Number(document.getElementById("passwordLength").value);
+  const length = Number(document.getElementById("passwordLength").value);
 
   if (!Number.isInteger(length) || length < 8 || length > 64) {
-    alert("Choose a password length between 8 and 64.");
+    document.getElementById("passwordResult").textContent =
+      "Choose a length from 8 to 64.";
     return;
   }
 
-  let characters =
-    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let characters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-  if (document.getElementById("includeNumbers").checked) {
+  if (document.getElementById("useNumbers").checked) {
     characters += "0123456789";
   }
 
-  if (document.getElementById("includeSymbols").checked) {
+  if (document.getElementById("useSymbols").checked) {
     characters += "!@#$%^&*()-_=+?";
   }
 
   const randomValues = new Uint32Array(length);
   crypto.getRandomValues(randomValues);
 
-  let password = "";
+  generatedPassword = "";
 
   for (let i = 0; i < length; i++) {
-    password += characters[randomValues[i] % characters.length];
+    generatedPassword += characters[randomValues[i] % characters.length];
   }
 
-  document.getElementById("passwordResult").textContent = password;
-  document.getElementById("passwordStrength").textContent =
-    "Generated password — keep it private!";
+  document.getElementById("passwordResult").textContent = generatedPassword;
 
-  logActivity("PASSWORD GENERATED");
+  logActivity("Generated a new password.");
 }
 
 async function copyPassword() {
-  const password =
-    document.getElementById("passwordResult").textContent;
-
-  if (!password || password === "Your password will appear here.") {
+  if (!generatedPassword) {
     alert("Generate a password first.");
     return;
   }
 
   try {
-    await navigator.clipboard.writeText(password);
+    await navigator.clipboard.writeText(generatedPassword);
     alert("Password copied!");
-    logActivity("PASSWORD COPIED");
+    logActivity("Copied generated password.");
   } catch (error) {
-    alert("Copy unavailable. Please select and copy manually.");
+    alert("Copy is unavailable. Select and copy the password manually.");
   }
 }
 
-function updateCyberxClock() {
-  const clock = document.getElementById("cyberxClock");
+function checkPasswordStrength() {
+  const password = document.getElementById("passwordInput").value;
+  const result = document.getElementById("strengthResult");
 
-  if (clock) {
-    clock.textContent = new Date().toLocaleTimeString();
+  if (!password) {
+    result.textContent = "Enter a test password first.";
+    return;
   }
+
+  let score = 0;
+
+  if (password.length >= 8) score++;
+  if (password.length >= 12) score++;
+  if (/[A-Z]/.test(password)) score++;
+  if (/[a-z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+
+  let rating = "Weak";
+
+  if (score >= 5) rating = "Strong";
+  else if (score >= 3) rating = "Moderate";
+
+  result.textContent =
+    "Estimated strength: " + rating +
+    " (" + score + "/6). This is a basic estimate, not a security guarantee.";
+
+  logActivity("Checked a sample password's estimated strength.");
 }
-
-window.addEventListener("DOMContentLoaded", function() {
-  updateCyberxClock();
-  setInterval(updateCyberxClock, 1000);
-});
-
 </script>
 
 </body>
 </html>
-
