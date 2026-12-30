@@ -124,6 +124,7 @@ nav a:hover { color: #19aaff; }
   <p><a href="#" onclick="showTool('ir'); return false;">📺 IR Remote</a></p>
   <p><a href="#" onclick="showTool('security'); return false;">🔐 Security</a></p>
   <p><a href="#" onclick="showTool('password'); return false;">🔑 Password Generator</a></p>
+<p><a href="#" onclick="showTool('strength'); return false;">🛡️ Password Strength Checker</a></p>
 </nav>
 
 <header>
@@ -189,6 +190,11 @@ nav a:hover { color: #19aaff; }
       <p>Generate strong random passwords.</p>
       <button onclick="showTool('password')">Open Tool</button>
     </section>
+    <section class="tool">
+  <h2>🛡️ Password Strength Checker</h2>
+  <p>Check how strong a sample password is.</p>
+  <button onclick="showTool('strength')">Open Tool</button>
+</section>
 
   </div>
 
@@ -260,6 +266,10 @@ function showTool(tool) {
       "Use unique passwords.\n" +
       "Enable two-factor authentication.\n" +
       "Never share your passwords."
+     strength:
+      "PASSWORD STRENGTH CHECKER\n\n" +
+      "Check a sample password to learn about password safety.\n" +
+      "Your password will be checked locally in your browser.",
   };
 
   logActivity(tool.toUpperCase() + " TOOL OPENED");
