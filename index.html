@@ -512,21 +512,33 @@ function showTool(tool, button) {
   logActivity("Opened " + selected.title + ".");
 }
 
-function checkWifiSecurity() {
-  const checks = document.querySelectorAll("#toolContent input[type=checkbox]");
-  let completed = 0;
+async function checkWifiSecurity() {
+  const result = document.getElementById("wifiResult");
 
-  checks.forEach(check => {
-    if (check.checked) completed++;
-  });
+  result.textContent = "Checking your browser's network connection...";
 
-  document.getElementById("wifiResult").textContent =
-    completed + " of " + checks.length +
-    " security recommendations checked.";
+  try {
+    const response = await fetch(PYTHON_API + "/api/network-check");
 
-  logActivity("Completed Wi-Fi security checklist.");
+    if (!response.ok) {
+      throw new Error("Network check unavailable");
+    }
+
+    const data = await response.json();
+
+    result.textContent =
+      "Connection: " + data.connection +
+      "\n\nNetwork check: " + data.message;
+
+    logActivity("Wi-Fi diagnostic completed.");
+
+  } catch (error) {
+    result.textContent =
+      "Could not complete the network check. Please check your internet connection.";
+
+    logActivity("Wi-Fi diagnostic failed.");
+  }
 }
-
 function simulateIR(command) {
   document.getElementById("irResult").textContent =
     "Simulation successful: " + command + " command selected. No physical signal was sent.";
