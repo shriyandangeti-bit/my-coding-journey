@@ -98,6 +98,7 @@ footer {
   <div class="logo">CYBERX</div>
   <button class="nav-button active" onclick="showTool('dashboard',this)">⌂ Dashboard</button>
   <button class="nav-button" onclick="showTool('wifi',this)">◉ Wi-Fi Security</button>
+  <button class="nav-button" onclick="showTool('website',this)">🌐 Website Security</button>
   <button class="nav-button" onclick="showTool('nfc',this)">▣ NFC Learning</button>
   <button class="nav-button" onclick="showTool('ir',this)">⌁ IR Simulator</button>
   <button class="nav-button" onclick="showTool('security',this)">🔐 Security Center</button>
@@ -260,6 +261,22 @@ function showTool(tool,button) {
         <p class="muted">This checks the CYBERX server connection. It does not scan nearby Wi-Fi networks or inspect router security.</p>
       `
     },
+       website: {
+      title:"Website Security Checker",
+      html:`
+        <h2>🌐 Website Security Checker</h2>
+        <p>Check basic security information for a website you own or have permission to test.</p>
+
+        <label for="websiteUrl">Website URL</label>
+        <input id="websiteUrl" type="url" placeholder="https://example.com">
+
+        <button onclick="checkWebsiteSecurity()">Check Website</button>
+
+        <div id="websiteResult" class="result">
+          Enter a website address to begin.
+        </div>
+      `
+    },
     nfc: {
       title:"NFC Learning",
       html:`
@@ -343,6 +360,54 @@ async function checkWifiSecurity() {
   } catch (error) {
     result.textContent = "Could not complete the network check. Please check your internet connection.";
     logActivity("Network diagnostic failed.");
+  }
+}
+  async function checkWebsiteSecurity() {
+  const result = document.getElementById("websiteResult");
+  const url = document.getElementById("websiteUrl").value.trim();
+
+  if (!url) {
+    result.textContent = "Please enter a website URL.";
+    return;
+  }
+
+  let parsedUrl;
+
+  try {
+    parsedUrl = new URL(url);
+  } catch {
+    result.textContent = "Invalid website URL. Try https://example.com";
+    return;
+  }
+
+  if (parsedUrl.protocol !== "https:") {
+    result.textContent = "WARNING: This website does not use HTTPS.";
+    return;
+  }
+
+  result.textContent = "Checking website security...";
+
+  try {
+    const response = await fetch(
+      "https://api.allorigins.win/raw?url=" +
+      encodeURIComponent(parsedUrl.origin),
+      { method: "GET" }
+    );
+
+    if (!response.ok) throw new Error("Check unavailable");
+
+    result.textContent =
+      "HTTPS: Website uses a secure connection.\n" +
+      "Website: " + parsedUrl.hostname + "\n" +
+      "Page response: Received a response.\n\n" +
+      "Note: This is a basic check, not a complete security audit.";
+
+    logActivity("Website security check completed.");
+
+  } catch (error) {
+    result.textContent =
+      "Could not complete the check. The website may block external requests.";
+    logActivity("Website security check failed.");
   }
 }
 
