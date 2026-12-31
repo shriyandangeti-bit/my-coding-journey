@@ -182,21 +182,41 @@ updateCyberxClock();
 async function connectPythonBackend() {
   const status = document.getElementById("systemStatus");
   const info = document.getElementById("backendInfo");
+
+  const checkedAt = new Date().toLocaleTimeString();
+
   try {
     const response = await fetch(PYTHON_API + "/api/status");
-    if (!response.ok) throw new Error("Backend unavailable");
+
+    if (!response.ok) {
+      throw new Error("Backend unavailable");
+    }
+
     const data = await response.json();
-    status.textContent = data.online ? "PYTHON BACKEND ONLINE" : "PYTHON BACKEND OFFLINE";
-    info.textContent = "Python connected • Version " + data.version +
-      " • " + data.tools + " tools registered";
-    logActivity("Python backend connection successful.");
+
+    status.textContent = data.online
+      ? "PYTHON BACKEND ONLINE"
+      : "PYTHON BACKEND OFFLINE";
+
+    info.innerHTML =
+      "Connection: " + (data.online ? "CONNECTED" : "OFFLINE") +
+      "<br>Backend: Python" +
+      "<br>Version: " + data.version +
+      "<br>Available tools: " + data.tools +
+      "<br>Last checked: " + checkedAt;
+
+    logActivity("System monitor checked successfully.");
+
   } catch (error) {
     status.textContent = "BACKEND OFFLINE";
-    info.textContent = "Could not connect to Python server.";
-    logActivity("Python backend connection failed.");
+
+    info.innerHTML =
+      "Connection: OFFLINE" +
+      "<br>Last checked: " + checkedAt;
+
+    logActivity("System monitor detected a connection problem.");
   }
 }
-
 async function loadPythonTools() {
   try {
     const response = await fetch(PYTHON_API + "/api/tools");
